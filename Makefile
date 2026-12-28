@@ -3,7 +3,7 @@ export SHELL
 SHFMT_OPTS := --diff
 SHFMT_DOCKER_IMAGE := mvdan/shfmt:v3-alpine
 
-SHELLCHECK_OPTS := -s bash -e SC1090
+export SHELLCHECK_OPTS := -s bash -e SC1090
 SHELLCHECK_DOCKER_IMAGE := koalaman/shellcheck:stable
 
 TEST_RUNNER := test/support/runner.sh
