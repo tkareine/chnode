@@ -1,6 +1,6 @@
 # chnode
 
-[![CI](https://github.com/tkareine/chnode/actions/workflows/ci.yml/badge.svg)][chnode-CI]
+[![CI](https://github.com/tkareine/chnode/actions/workflows/ci.yaml/badge.svg)][chnode-CI]
 
 Changes shell's current Node.js version by updating `$PATH`.
 
