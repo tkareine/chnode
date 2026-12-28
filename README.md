@@ -525,7 +525,7 @@ Copyright 2008-2026 Kate Ward. Released under the Apache 2.0 license.
 [Zsh Hook Functions]: http://zsh.sourceforge.net/Doc/Release/Functions.html#Hook-Functions
 [Zsh]: https://www.zsh.org/
 [auto.sh]: https://raw.githubusercontent.com/tkareine/chnode/master/auto.sh
-[chnode-CI]: https://github.com/tkareine/chnode/actions/workflows/ci.yml
+[chnode-CI]: https://github.com/tkareine/chnode/actions/workflows/ci.yaml
 [chnode.sh]: https://raw.githubusercontent.com/tkareine/chnode/master/chnode.sh
 [chruby]: https://github.com/postmodern/chruby
 [node-build]: https://github.com/nodenv/node-build
