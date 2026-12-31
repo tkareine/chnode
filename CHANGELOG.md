@@ -4,6 +4,15 @@ This project adheres to [Semantic Versioning].
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix `chnode_auto` to pick up new Node.js versions available after
+  calling `chnode --reload` or `chnode --reset`. Issue #8 by @xzsxhcs.
+
+- Add missing variable initialization when calling `chnode` with an
+  unknown Node.js version, which caused error when running the shell
+  with `set -u`. Issue #8 by @xzsxhcs.
+
 ## [v0.4.3] - 2025-06-26
 
 ### Changed
