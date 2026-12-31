@@ -129,7 +129,7 @@ chnode() {
             chnode_list
             ;;
         *)
-            local match_output
+            local match_output=''
             chnode_match "$1"
 
             if [[ -z $match_output ]]; then
