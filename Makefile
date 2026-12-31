@@ -35,10 +35,10 @@ shfmt-docker: SHELL := bash
 shfmt-docker:
 	docker run \
 	    --rm \
-	    -t \
-	    -v "$(CURDIR):/chnode:ro" \
-	    -w /chnode \
-	    $(SHFMT_DOCKER_IMAGE) $(SHFMT_OPTS) \
+	    --user "$$(id -u):$$(id -g)" \
+	    --volume "$(CURDIR):/work:ro" \
+	    --workdir /work \
+	    "$(SHFMT_DOCKER_IMAGE)" $(SHFMT_OPTS) \
 	    $$(< .sh-files)
 
 .PHONY: shellcheck
@@ -51,11 +51,11 @@ shellcheck-docker: SHELL := bash
 shellcheck-docker:
 	docker run \
 	    --rm \
-	    -t \
-	    -v "$(CURDIR):/chnode:ro" \
-	    -w /chnode \
-	    -e SHELLCHECK_OPTS="$(SHELLCHECK_OPTS)" \
-	    $(SHELLCHECK_DOCKER_IMAGE) \
+	    --user "$$(id -u):$$(id -g)" \
+	    --env SHELLCHECK_OPTS="$(SHELLCHECK_OPTS)" \
+	    --volume "$(CURDIR):/work:ro" \
+	    --workdir /work \
+	    "$(SHELLCHECK_DOCKER_IMAGE)" \
 	    $$(< .sh-files)
 
 test/shunit2/shunit2:
@@ -78,23 +78,23 @@ test-zsh-docker: $(TEST_ZSH_DOCKER_IMAGES)
 $(TEST_BASH_DOCKER_IMAGES): test/shunit2/shunit2
 	docker run \
 	    --rm \
-	    -t \
-	    -v "$(CURDIR):/chnode:ro" \
-	    -w /chnode \
-	    -e SHELL=/usr/local/bin/bash \
-	    $(subst !,:,$@) \
-	    bash $(TEST_RUNNER) $(TEST_FILES)
+	    --tty \
+	    --env SHELL=/usr/local/bin/bash \
+	    --volume "$(CURDIR):/work:ro" \
+	    --workdir /work \
+	    "$(subst !,:,$@)" \
+	    bash "$(TEST_RUNNER)" $(TEST_FILES)
 
 .PHONY: $(TEST_ZSH_DOCKER_IMAGES)
 $(TEST_ZSH_DOCKER_IMAGES): test/shunit2/shunit2
 	docker run \
 	    --rm \
-	    -t \
-	    -v "$(CURDIR):/chnode:ro" \
-	    -w /chnode \
-	    -e SHELL=/usr/bin/zsh \
-	    $(subst !,:,$@) \
-	    zsh $(TEST_RUNNER) $(TEST_FILES)
+	    --tty \
+	    --env SHELL=/usr/bin/zsh \
+	    --volume "$(CURDIR):/work:ro" \
+	    --workdir /work \
+	    "$(subst !,:,$@)" \
+	    zsh "$(TEST_RUNNER)" $(TEST_FILES)
 
 .PHONY: benchmark
 benchmark:
