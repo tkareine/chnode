@@ -98,7 +98,7 @@ $(TEST_ZSH_CONTAINER_IMAGES): test/shunit2/shunit2
 
 .PHONY: benchmark
 benchmark:
-	$(SHELL) benchmark/runner.sh $(BM_FILES)
+	"$(SHELL)" benchmark/runner.sh $(BM_FILES)
 
 .PHONY: install
 install:
