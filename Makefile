@@ -1,15 +1,15 @@
 export SHELL
 
 SHFMT_OPTS := --diff
-SHFMT_DOCKER_IMAGE := mvdan/shfmt:v3-alpine
+SHFMT_CONTAINER_IMAGE := mvdan/shfmt:v3-alpine
 
 export SHELLCHECK_OPTS := -s bash -e SC1090
-SHELLCHECK_DOCKER_IMAGE := koalaman/shellcheck:stable
+SHELLCHECK_CONTAINER_IMAGE := koalaman/shellcheck:stable
 
 TEST_RUNNER := test/support/runner.sh
 TEST_FILES := $(wildcard test/*-test.sh)
-TEST_BASH_DOCKER_IMAGES := bash!5 bash!4 bash!3.2
-TEST_ZSH_DOCKER_IMAGES := zshusers/zsh!5.9 zshusers/zsh!5.8 zshusers/zsh!5.6.2 zshusers/zsh!5.3
+TEST_BASH_CONTAINER_IMAGES := bash!5 bash!4 bash!3.2
+TEST_ZSH_CONTAINER_IMAGES := zshusers/zsh!5.9 zshusers/zsh!5.8 zshusers/zsh!5.6.2 zshusers/zsh!5.3
 
 BM_FILES := $(wildcard benchmark/*-bm.sh)
 
@@ -38,7 +38,7 @@ shfmt-docker:
 	    --user "$$(id -u):$$(id -g)" \
 	    --volume "$(CURDIR):/work:ro" \
 	    --workdir /work \
-	    "$(SHFMT_DOCKER_IMAGE)" $(SHFMT_OPTS) \
+	    "$(SHFMT_CONTAINER_IMAGE)" $(SHFMT_OPTS) \
 	    $$(< .sh-files)
 
 .PHONY: shellcheck
@@ -55,7 +55,7 @@ shellcheck-docker:
 	    --env SHELLCHECK_OPTS="$(SHELLCHECK_OPTS)" \
 	    --volume "$(CURDIR):/work:ro" \
 	    --workdir /work \
-	    "$(SHELLCHECK_DOCKER_IMAGE)" \
+	    "$(SHELLCHECK_CONTAINER_IMAGE)" \
 	    $$(< .sh-files)
 
 test/shunit2/shunit2:
@@ -69,13 +69,13 @@ test: test/shunit2/shunit2
 test-docker: test-bash-docker test-zsh-docker
 
 .PHONY: test-bash-docker
-test-bash-docker: $(TEST_BASH_DOCKER_IMAGES)
+test-bash-docker: $(TEST_BASH_CONTAINER_IMAGES)
 
 .PHONY: test-zsh-docker
-test-zsh-docker: $(TEST_ZSH_DOCKER_IMAGES)
+test-zsh-docker: $(TEST_ZSH_CONTAINER_IMAGES)
 
-.PHONY: $(TEST_BASH_DOCKER_IMAGES)
-$(TEST_BASH_DOCKER_IMAGES): test/shunit2/shunit2
+.PHONY: $(TEST_BASH_CONTAINER_IMAGES)
+$(TEST_BASH_CONTAINER_IMAGES): test/shunit2/shunit2
 	docker run \
 	    --rm \
 	    --tty \
@@ -85,8 +85,8 @@ $(TEST_BASH_DOCKER_IMAGES): test/shunit2/shunit2
 	    "$(subst !,:,$@)" \
 	    bash "$(TEST_RUNNER)" $(TEST_FILES)
 
-.PHONY: $(TEST_ZSH_DOCKER_IMAGES)
-$(TEST_ZSH_DOCKER_IMAGES): test/shunit2/shunit2
+.PHONY: $(TEST_ZSH_CONTAINER_IMAGES)
+$(TEST_ZSH_CONTAINER_IMAGES): test/shunit2/shunit2
 	docker run \
 	    --rm \
 	    --tty \
