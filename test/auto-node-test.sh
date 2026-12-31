@@ -357,6 +357,117 @@ END
     assertEquals "$expected" "$actual"
 }
 
+test_auto_reload_forgets_known_selection() {
+    local actual
+    actual=$(
+        cd "$__FIXTURE_AUTO_DIR" || exit
+        echo node-10.11.0 >.node-version
+
+        chnode_auto
+        echo "0,$?,$CHNODE_ROOT"
+
+        chnode --reload
+
+        chnode_auto
+        echo "1,$?,$CHNODE_ROOT"
+    )
+
+    local expected
+    expected=$(
+        cat <<END
+0,0,$CHNODE_NODES_DIR/node-10.11.0
+1,0,$CHNODE_NODES_DIR/node-10.11.0
+END
+    )
+
+    assertEquals "$expected" "$actual"
+}
+
+test_auto_reload_forgets_unknown_selection() {
+    local actual
+    actual=$(
+        cd "$__FIXTURE_AUTO_DIR" || exit
+        echo node-13 >.node-version
+
+        chnode_auto 2>&1
+        printf "0,%d,%s\n\n" $? "$CHNODE_ROOT"
+
+        fixture_make_nodes "$CHNODE_NODES_DIR" node-13
+        chnode --reload
+
+        chnode_auto 2>&1
+        printf "1,%d,%s\n\n" $? "$CHNODE_ROOT"
+    )
+
+    local expected
+    expected=$(
+        cat <<END
+chnode: unknown Node.js: node-13
+0,1,
+
+1,0,$CHNODE_NODES_DIR/node-13
+END
+    )
+
+    assertEquals "$expected" "$actual"
+}
+
+test_auto_reset_forgets_known_selection() {
+    local actual
+    actual=$(
+        cd "$__FIXTURE_AUTO_DIR" || exit
+        echo node-10.11.0 >.node-version
+
+        chnode_auto
+        echo "0,$?,$CHNODE_ROOT"
+
+        chnode --reset
+
+        chnode_auto
+        echo "1,$?,$CHNODE_ROOT"
+    )
+
+    local expected
+    expected=$(
+        cat <<END
+0,0,$CHNODE_NODES_DIR/node-10.11.0
+1,0,$CHNODE_NODES_DIR/node-10.11.0
+END
+    )
+
+    assertEquals "$expected" "$actual"
+}
+
+test_auto_reset_forgets_unknown_selection() {
+    local actual
+    actual=$(
+        cd "$__FIXTURE_AUTO_DIR" || exit
+        echo node-13 >.node-version
+
+        chnode_auto 2>&1
+        printf "0,%d,%s\n\n" $? "$CHNODE_ROOT"
+
+        fixture_make_nodes "$CHNODE_NODES_DIR" node-13
+        chnode --reset
+        CHNODE_NODES+=("$CHNODE_NODES_DIR"/node-13)
+
+        chnode_auto 2>&1
+        printf "1,%d,%s\n\n" $? "$CHNODE_ROOT"
+    )
+
+    local expected
+    expected=$(
+        cat <<END
+chnode: unknown Node.js: node-13
+0,1,
+
+1,0,$CHNODE_NODES_DIR/node-13
+END
+    )
+
+    assertEquals "$expected" "$actual"
+}
+
 test_auto_use_custom_node_version_filename() {
     local actual
     actual=$(

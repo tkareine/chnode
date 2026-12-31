@@ -25,6 +25,8 @@ chnode_replace_path() {
 chnode_reload() {
     local last_root=${CHNODE_ROOT:-}
 
+    unset CHNODE_AUTO_VERSION
+
     [[ -n $last_root ]] && chnode_reset
 
     CHNODE_NODES=()
@@ -50,7 +52,7 @@ chnode_reload() {
 chnode_reset() {
     local last_root=${CHNODE_ROOT:-}
 
-    unset CHNODE_ROOT
+    unset CHNODE_ROOT CHNODE_AUTO_VERSION
 
     [[ -z $last_root ]] && return
 
