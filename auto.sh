@@ -14,21 +14,27 @@ chnode_auto() {
         if [[ -f "$version_file" && -r "$version_file" ]]; then
             read -r version_found <"$version_file" 2>/dev/null || true
 
-            if [[ -n ${version_found:-} ]]; then
-                version_found=${version_found%"${version_found##*[![:space:]]}"}
-
-                if [[ ${version_found} == v[[:digit:]]* ]]; then
-                    version_found=${version_found#v}
-                fi
-
-                if [[ $version_found == "${CHNODE_AUTO_VERSION:-}" ]]; then
-                    return
-                else
-                    CHNODE_AUTO_VERSION=$version_found
-                    chnode "$version_found"
-                    return $?
-                fi
+            if [[ -z ${version_found:-} ]]; then
+                continue
             fi
+
+            version_found=${version_found%"${version_found##*[![:space:]]}"}
+
+            if [[ -z ${version_found:-} ]]; then
+                continue
+            fi
+
+            if [[ ${version_found} == v[[:digit:]]* ]]; then
+                version_found=${version_found#v}
+            fi
+
+            if [[ $version_found == "${CHNODE_AUTO_VERSION:-}" ]]; then
+                return
+            fi
+
+            CHNODE_AUTO_VERSION=$version_found
+            chnode "$version_found"
+            return $?
         fi
     done
 

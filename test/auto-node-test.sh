@@ -239,18 +239,26 @@ test_auto_ignore_version_file_when_first_line_is_empty() {
         chnode_auto 2>&1
         echo "3,$?,$CHNODE_ROOT"
 
-        printf '\nnode-8\n' >.node-version
+        printf '\r' >.node-version
         chnode_auto 2>&1
         echo "4,$?,$CHNODE_ROOT"
 
-        printf '\r\nnode-8\r\n' >.node-version
+        printf '\r\n' >.node-version
         chnode_auto 2>&1
         echo "5,$?,$CHNODE_ROOT"
+
+        printf '\nnode-8\n' >.node-version
+        chnode_auto 2>&1
+        echo "6,$?,$CHNODE_ROOT"
+
+        printf '\r\nnode-8\r\n' >.node-version
+        chnode_auto 2>&1
+        echo "7,$?,$CHNODE_ROOT"
     )
     actual+=$'\n'
 
     local idx expected=''
-    for ((idx = 0; idx <= 5; idx += 1)); do
+    for ((idx = 0; idx <= 7; idx += 1)); do
         expected+="$idx,0,"$'\n'
     done
 
