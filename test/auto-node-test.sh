@@ -74,7 +74,7 @@ test_auto_when_modifying_node_version_file() {
         echo "2,$?,$CHNODE_ROOT"
 
         echo -n >.node-version
-        chnode_auto 2>/dev/null
+        chnode_auto
         echo "3,$?,$CHNODE_ROOT"
 
         rm .node-version
