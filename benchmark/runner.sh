@@ -2,6 +2,9 @@
 
 set -euo pipefail
 
+# Resolve to absolute path, because `env -i` below clears PATH
+SHELL=$(command -v "$SHELL")
+
 source support/shell-info.sh
 
 echo "Using $(shell_info)"
