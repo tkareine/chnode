@@ -63,7 +63,7 @@ test/shunit2/shunit2:
 
 .PHONY: test
 test: test/shunit2/shunit2
-	$(SHELL) $(TEST_RUNNER) $(TEST_FILES)
+	"$(SHELL)" $(TEST_RUNNER) $(TEST_FILES)
 
 .PHONY: test-docker
 test-docker: test-bash-docker test-zsh-docker
