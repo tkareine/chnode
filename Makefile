@@ -111,8 +111,8 @@ install:
 uninstall:
 	rm -rf "$(DESTDIR)$(CHNODE_SHARE_DIR)"
 	rm -rf "$(DESTDIR)$(CHNODE_DOC_DIR)"
-	rmdir "$(SHARE_DIR)/doc" || true
-	rmdir "$(SHARE_DIR)" || true
+	rmdir "$(DESTDIR)$(SHARE_DIR)/doc" || true
+	rmdir "$(DESTDIR)$(SHARE_DIR)" || true
 
 define newline
 
