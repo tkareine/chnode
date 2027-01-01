@@ -40,6 +40,5 @@ chnode_auto() {
 
     if [[ -n ${CHNODE_AUTO_VERSION:-} ]]; then
         chnode_reset
-        unset CHNODE_AUTO_VERSION
     fi
 }
