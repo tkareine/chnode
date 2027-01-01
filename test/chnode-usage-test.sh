@@ -128,6 +128,35 @@ END
     assertEquals "$expected_paths" "$actual_paths"
 }
 
+test_chnode_use_adds_to_path_when_path_lacks_selected_node() {
+    local actual
+
+    # shellcheck disable=SC2030,SC2031
+    actual=$(
+        org_path=$PATH
+
+        chnode node-8
+        echo "0,$?,$CHNODE_ROOT,$(__get_nth_path_component 0)"
+
+        PATH=/prefix:$org_path
+
+        chnode node-10
+        echo "1,$?,$CHNODE_ROOT,$(__get_nth_path_component 0),$(__get_nth_path_component 1)"
+        node
+    )
+
+    local expected
+    expected=$(
+        cat <<END
+0,0,$CHNODE_NODES_DIR/node-8.1.0,$CHNODE_NODES_DIR/node-8.1.0/bin
+1,0,$CHNODE_NODES_DIR/node-10.11.0,$CHNODE_NODES_DIR/node-10.11.0/bin,/prefix
+use: node-10.11.0
+END
+    )
+
+    assertEquals "$expected" "$actual"
+}
+
 test_reset_clears_hash() {
     chnode node-8
 

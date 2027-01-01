@@ -69,7 +69,7 @@ chnode_use() {
         return 1
     fi
 
-    if [[ -n ${CHNODE_ROOT:-} ]]; then
+    if [[ -n ${CHNODE_ROOT:-} && :$PATH: == *:"$CHNODE_ROOT/bin":* ]]; then
         chnode_replace_path "$CHNODE_ROOT" "$new_root"
     else
         PATH=$new_root/bin:$PATH

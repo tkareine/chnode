@@ -16,6 +16,11 @@ This project adheres to [Semantic Versioning].
 - Fix `chnode_auto` to select a Node.js version that equals one of
   `chnode`'s options
 
+- When selecting a Node.js version, add version's path to PATH if PATH
+  lacks the path of the previous Node.js version. Previously, `chnode`
+  attempted to replace a nonexisting path in PATH, which caused PATH to
+  not change.
+
 ## [v0.4.3] - 2025-06-26
 
 ### Changed
