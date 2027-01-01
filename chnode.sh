@@ -113,9 +113,9 @@ chnode_list() {
         dir="${dir%/}"
         node="${dir##*/}"
         if [[ $dir == "${CHNODE_ROOT:-}" ]]; then
-            echo " * ${node}"
+            printf " * %s\n" "${node}"
         else
-            echo "   ${node}"
+            printf "   %s\n" "${node}"
         fi
     done
 }

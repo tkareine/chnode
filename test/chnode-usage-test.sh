@@ -57,6 +57,31 @@ END
     assertNull "\$CHNODE_ROOT must be null" "$CHNODE_ROOT"
 }
 
+test_chnode_list_preserves_backslashes_in_node_names() {
+    # Zsh's echo interprets escape sequences
+    local selected='selected-\n-\101' unselected='unselected-\n-\101'
+    fixture_make_nodes "$CHNODE_NODES_DIR" "$selected"
+    CHNODE_NODES=("$CHNODE_NODES_DIR/$selected" "$CHNODE_NODES_DIR/$unselected")
+
+    chnode "$selected"
+
+    assertEquals 0 $?
+
+    local expected_output
+    expected_output=$(
+        cat <<END
+ * $selected
+   $unselected
+END
+    )
+
+    local actual_output
+    actual_output=$(chnode)
+
+    assertEquals 0 $?
+    assertEquals "$expected_output" "$actual_output"
+}
+
 test_use_selects_last_match_when_many_candidates() {
     chnode 11
 

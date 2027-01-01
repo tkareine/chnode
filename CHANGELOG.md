@@ -31,6 +31,8 @@ This project adheres to [Semantic Versioning].
   Node.js version. This fixes deleting the PATH variable contents when
   selecting a Node.js version that contains Bash glob characters.
 
+- Don't interpret escape sequences when listing Node.js version on Zsh
+
 ## [v0.4.3] - 2025-06-26
 
 ### Changed
