@@ -12,7 +12,7 @@ chnode_auto() {
         version_file="$dir/$CHNODE_AUTO_VERSION_FILENAME"
 
         if [[ -f "$version_file" && -r "$version_file" ]]; then
-            read -r version_found <"$version_file" 2>/dev/null || true
+            IFS=$' \t' read -r version_found <"$version_file" 2>/dev/null || true
 
             if [[ -z ${version_found:-} ]]; then
                 continue

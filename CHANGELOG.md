@@ -24,6 +24,9 @@ This project adheres to [Semantic Versioning].
 - Print attempted Node.js version selection by quoting ANSI control
   characters (escape sequences)
 
+- A custom IFS value in the user's shell does not affect parsing version
+  from the `.node-version` file
+
 ## [v0.4.3] - 2025-06-26
 
 ### Changed

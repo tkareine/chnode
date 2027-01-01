@@ -178,6 +178,36 @@ test_auto_parse_first_line_of_version_file() {
     assertEquals "$expected" "$actual"
 }
 
+test_auto_trim_whitespace_in_version_file_when_custom_ifs() {
+    local actual
+    actual=$(
+        cd "$__FIXTURE_AUTO_DIR" || exit
+        printf ' \t node-8.1.0 \t \r\n' >.node-version
+
+        IFS=$'\n\t'
+        chnode_auto
+        echo "0,$?,$CHNODE_ROOT"
+        [[ $IFS == $'\n\t' ]] || echo "IFS changed"
+
+        chnode --reset
+
+        IFS=
+        chnode_auto
+        echo "1,$?,$CHNODE_ROOT"
+        [[ -z $IFS ]] || echo "IFS changed"
+    )
+
+    local expected
+    expected=$(
+        cat <<END
+0,0,$CHNODE_NODES_DIR/node-8.1.0
+1,0,$CHNODE_NODES_DIR/node-8.1.0
+END
+    )
+
+    assertEquals "$expected" "$actual"
+}
+
 test_auto_trim_leading_v_only_if_followed_by_digit_when_parsing_version_file() {
     local actual
     actual=$(
