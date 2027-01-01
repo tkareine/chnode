@@ -1,5 +1,6 @@
 *.sh
 benchmark/*.sh
+benchmark/support/*.sh
 contrib/*.sh
 support/*.sh
 test/*.sh

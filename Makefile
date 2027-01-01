@@ -11,6 +11,7 @@ TEST_FILES := $(wildcard test/*-test.sh)
 TEST_BASH_CONTAINER_IMAGES := bash!5 bash!4 bash!3.2
 TEST_ZSH_CONTAINER_IMAGES := zshusers/zsh!5.9 zshusers/zsh!5.8 zshusers/zsh!5.6.2 zshusers/zsh!5.3
 
+BM_RUNNER := benchmark/support/runner.sh
 BM_FILES := $(wildcard benchmark/*-bm.sh)
 
 PREFIX ?= /usr/local
@@ -63,7 +64,7 @@ test/shunit2/shunit2:
 
 .PHONY: test
 test: test/shunit2/shunit2
-	"$(SHELL)" $(TEST_RUNNER) $(TEST_FILES)
+	"$(SHELL)" "$(TEST_RUNNER)" $(TEST_FILES)
 
 .PHONY: test-docker
 test-docker: test-bash-docker test-zsh-docker
@@ -98,7 +99,7 @@ $(TEST_ZSH_CONTAINER_IMAGES): test/shunit2/shunit2
 
 .PHONY: benchmark
 benchmark:
-	"$(SHELL)" benchmark/runner.sh $(BM_FILES)
+	"$(SHELL)" "$(BM_RUNNER)" $(BM_FILES)
 
 .PHONY: install
 install:
