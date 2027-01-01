@@ -27,6 +27,10 @@ This project adheres to [Semantic Versioning].
 - A custom IFS value in the user's shell does not affect parsing version
   from the `.node-version` file
 
+- Add missing quotes when updating PATH to replace currently selected
+  Node.js version. This fixes deleting the PATH variable contents when
+  selecting a Node.js version that contains Bash glob characters.
+
 ## [v0.4.3] - 2025-06-26
 
 ### Changed

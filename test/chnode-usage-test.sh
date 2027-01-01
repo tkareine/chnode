@@ -157,6 +157,43 @@ END
     assertEquals "$expected" "$actual"
 }
 
+test_chnode_use_and_reset_when_node_has_glob_characters() {
+    local name actual expected
+
+    for name in 'glob-[x]' 'glob-*' 'glob-?'; do
+        fixture_make_nodes "$CHNODE_NODES_DIR" "$name"
+
+        actual=$(
+            CHNODE_NODES+=("$CHNODE_NODES_DIR/$name")
+            PATH=/suffix:$PATH
+            org_path=$PATH
+
+            chnode "$name"
+            echo "0,$?,$CHNODE_ROOT"
+            [[ $PATH == "$CHNODE_NODES_DIR/$name/bin:$org_path" ]] || echo "unexpected PATH after use: $PATH"
+
+            chnode node-8
+            echo "1,$?,$CHNODE_ROOT"
+            [[ $PATH == "$CHNODE_NODES_DIR/node-8.1.0/bin:$org_path" ]] || echo "unexpected PATH after change: $PATH"
+
+            chnode "$name"
+            chnode --reset
+            echo "2,$?,$CHNODE_ROOT"
+            [[ $PATH == "$org_path" ]] || echo "unexpected PATH after reset: $PATH"
+        )
+
+        expected=$(
+            cat <<END
+0,0,$CHNODE_NODES_DIR/$name
+1,0,$CHNODE_NODES_DIR/node-8.1.0
+2,0,
+END
+        )
+
+        assertEquals "$expected" "$actual"
+    done
+}
+
 test_reset_clears_hash() {
     chnode node-8
 

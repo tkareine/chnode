@@ -15,7 +15,7 @@ chnode_replace_path() {
         replacement_new_root=:
     fi
 
-    new_path=${new_path//:$last_root\/bin:/"$replacement_new_root"}
+    new_path=${new_path//:"$last_root"\/bin:/"$replacement_new_root"}
     new_path=${new_path#:}
     new_path=${new_path%:}
 
