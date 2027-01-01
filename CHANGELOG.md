@@ -21,6 +21,9 @@ This project adheres to [Semantic Versioning].
   attempted to replace a nonexisting path in PATH, which caused PATH to
   not change.
 
+- Print attempted Node.js version selection by quoting ANSI control
+  characters (escape sequences)
+
 ## [v0.4.3] - 2025-06-26
 
 ### Changed

@@ -385,6 +385,22 @@ END
     assertEquals "$expected" "$actual"
 }
 
+test_auto_escape_control_characters_in_error_when_unknown_node_version() {
+    local version message
+    # 2nd element has literal backslashes, which Zsh's echo interprets
+    for version in $'x\033]0;title\007' 'x\033[31mred\e[0m'; do
+        message=$(
+            cd "$__FIXTURE_AUTO_DIR" || exit
+            printf '%s\n' "$version" >.node-version
+            chnode_auto 2>&1
+        )
+
+        assertEquals 1 $?
+        [[ $message == "chnode: unknown Node.js: "*x* ]] || fail "unexpected message: $(printf %q "$message")"
+        [[ $message != *[[:cntrl:]]* ]] || fail "message has control characters: $(printf %q "$message")"
+    done
+}
+
 test_auto_reload_forgets_known_selection() {
     local actual
     actual=$(

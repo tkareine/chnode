@@ -65,7 +65,7 @@ chnode_use() {
     local new_root=$1
 
     if [[ ! -x "$new_root/bin/node" ]]; then
-        echo "chnode: $new_root/bin/node not executable" >&2
+        printf 'chnode: %s/bin/node not executable\n' "$new_root" >&2
         return 1
     fi
 
@@ -103,7 +103,8 @@ chnode_try_use() {
     chnode_match "$1"
 
     if [[ -z $match_output ]]; then
-        echo "chnode: unknown Node.js: $1" >&2
+        # The version may come from an untrusted version file: escape control characters
+        printf 'chnode: unknown Node.js: %q\n' "$1" >&2
         return 1
     fi
 
