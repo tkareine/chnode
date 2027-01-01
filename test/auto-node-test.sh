@@ -218,6 +218,34 @@ END
     assertEquals "$expected" "$actual"
 }
 
+test_auto_support_version_that_equals_chnode_option() {
+    local actual
+    actual=$(
+        cd "$__FIXTURE_AUTO_DIR" || exit
+
+        fixture_make_nodes "$CHNODE_NODES_DIR" -R --reload
+        chnode --reload
+
+        echo -R >.node-version
+        chnode_auto
+        echo "0,$?,$CHNODE_ROOT"
+
+        echo --reload >.node-version
+        chnode_auto
+        echo "1,$?,$CHNODE_ROOT"
+    )
+
+    local expected
+    expected=$(
+        cat <<END
+0,0,$CHNODE_NODES_DIR/-R
+1,0,$CHNODE_NODES_DIR/--reload
+END
+    )
+
+    assertEquals "$expected" "$actual"
+}
+
 test_auto_ignore_version_file_when_first_line_is_empty() {
     local actual
     actual=$(

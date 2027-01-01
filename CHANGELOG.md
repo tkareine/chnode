@@ -13,6 +13,9 @@ This project adheres to [Semantic Versioning].
   unknown Node.js version, which caused error when running the shell
   with `set -u`. Issue #8 by @xzsxhcs.
 
+- Fix `chnode_auto` to select a Node.js version that equals one of
+  `chnode`'s options
+
 ## [v0.4.3] - 2025-06-26
 
 ### Changed

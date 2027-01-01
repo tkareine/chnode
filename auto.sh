@@ -33,7 +33,7 @@ chnode_auto() {
             fi
 
             CHNODE_AUTO_VERSION=$version_found
-            chnode "$version_found"
+            chnode_try_use "$version_found"
             return $?
         fi
     done

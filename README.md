@@ -465,10 +465,10 @@ echo node-8.1.0 > node-project/.node-version
 ```
 
 The first line of the `.node-version` file should contain a version
-string that the `chnode_auto` function uses to select a Node.js
-version. The function invokes `chnode $version`, where `$version` is the
-first line from the file. This means that fuzzy matching is
-supported. If no version matches, an error is reported.
+string that the `chnode_auto` function uses to select a Node.js version.
+The function invokes `chnode_try_use $version`, where `$version` is the
+first line from the file. This means that fuzzy matching is supported.
+If no version matches, an error is reported.
 
 You can set the default node version by adding a `.node-version` file to
 the root of your home directory. The version you specify in the file

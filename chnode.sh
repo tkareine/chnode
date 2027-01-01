@@ -98,6 +98,18 @@ chnode_match() {
     done
 }
 
+chnode_try_use() {
+    local match_output=''
+    chnode_match "$1"
+
+    if [[ -z $match_output ]]; then
+        echo "chnode: unknown Node.js: $1" >&2
+        return 1
+    fi
+
+    chnode_use "$match_output"
+}
+
 chnode_list() {
     local dir node
     for dir in "${CHNODE_NODES[@]}"; do
@@ -129,15 +141,7 @@ chnode() {
             chnode_list
             ;;
         *)
-            local match_output=''
-            chnode_match "$1"
-
-            if [[ -z $match_output ]]; then
-                echo "chnode: unknown Node.js: $1" >&2
-                return 1
-            fi
-
-            chnode_use "$match_output"
+            chnode_try_use "$1"
             ;;
     esac
 }
