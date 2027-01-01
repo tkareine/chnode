@@ -36,5 +36,5 @@
 
 6. Update [Homebrew tap][Homebrew-tap-chnode].
 
-[CI]: https://github.com/tkareine/chnode/actions/workflows/ci.yml
+[CI]: https://github.com/tkareine/chnode/actions/workflows/ci.yaml
 [Homebrew-tap-chnode]: https://github.com/tkareine/homebrew-chnode
