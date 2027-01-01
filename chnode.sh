@@ -81,34 +81,30 @@ chnode_use() {
     hash -r
 }
 
-chnode_match() {
-    local dir node given=$1
+chnode_try_use() {
+    local dir node match='' given=$1
+
     for dir in "${CHNODE_NODES[@]}"; do
         dir="${dir%%/}"
         node="${dir##*/}"
         case $node in
             "$given")
-                match_output=$dir
+                match=$dir
                 break
                 ;;
             *"$given"*)
-                match_output=$dir
+                match=$dir
                 ;;
         esac
     done
-}
 
-chnode_try_use() {
-    local match_output=''
-    chnode_match "$1"
-
-    if [[ -z $match_output ]]; then
+    if [[ -z $match ]]; then
         # The version may come from an untrusted version file: escape control characters
-        printf 'chnode: unknown Node.js: %q\n' "$1" >&2
+        printf 'chnode: unknown Node.js: %q\n' "$given" >&2
         return 1
     fi
 
-    chnode_use "$match_output"
+    chnode_use "$match"
 }
 
 chnode_list() {
